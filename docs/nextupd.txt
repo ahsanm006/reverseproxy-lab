@@ -1,0 +1,15 @@
+add a backend in compose.yaml as app-a2 to check what happens when one upstream stops.
+
+then add app-a2 to proxy section depends_on in the default.conf
+
+afterward, bring up containers and run
+for i in $(seq 1 6); do curl -s --resolve a.lab.test:8443:127.0.0.1 --cacert certs/lab.crt https://a.lab.test:8443/; done
+
+should go round from a-a2-a-a2-a-a2...
+then stop app-a2 and run
+for i in $(seq 1 6); do curl -s -o /dev/null -w "%{http_code}\n" --resolve a.lab.test:8443:127.0.0.1 --cacert certs/lab.crt https://a.lab.test:8443/; done
+then check logs for proxy
+
+im guessing it shows mostly 200 then retries after connect() failed then a slow/failed try
+can add to new txt as evidence
+
