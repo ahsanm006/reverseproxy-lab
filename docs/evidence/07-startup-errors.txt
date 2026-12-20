@@ -1,0 +1,8 @@
+# Port conflict
+failed to bind host port 0.0.0.0:80/tcp: address already in use
+
+# Missing upstream at start
+[emerg] 1#1: host not found in upstream "app_a" in /etc/nginx/conf.d/default.conf:8
+
+# Variable typo
+[emerg] 1#1: unknown "remote" variable

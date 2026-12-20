@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Sun, 20 Dec 2026 08:17:58 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 17
+Connection: keep-alive
+X-App-Name: http-echo
+X-App-Version: 1.0.0
+
+Hello from APP-B

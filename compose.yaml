@@ -1,0 +1,25 @@
+services:
+  app-a:
+    image: hashicorp/http-echo:1.0
+    command: ["-listen=:5678", "-text=Hello from APP-A"]
+    networks: [backend]
+
+  app-b:
+    image: hashicorp/http-echo:1.0
+    command: ["-listen=:5678", "-text=Hello from APP-B"]
+    networks: [backend]
+
+  proxy:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on: [app-a, app-b]
+    networks: [backend]
+
+networks:
+  backend:
+    driver: bridge
